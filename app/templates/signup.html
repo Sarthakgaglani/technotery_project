@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+</head>
+<body>
+<h2>Admin Signup</h2>
+
+<form action="/auth/signup" method="post">
+    <label>Email</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Password</label><br>
+    <input type="password" name="password" required minlength="6"><br><br>
+
+    <button type="submit">Signup</button>
+</form>
+
+<p>Already have an account?
+    <a href="/login">Login</a>
+</p>
+</body>
+</html>

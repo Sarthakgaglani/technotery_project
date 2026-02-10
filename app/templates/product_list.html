@@ -1,0 +1,15 @@
+<h2>Product List</h2>
+<table border="1">
+<tr>
+  <th>Name</th>
+  <th>Price</th>
+  <th>Action</th>
+</tr>
+{% for p in products %}
+<tr>
+  <td>{{ p.name }}</td>
+  <td>{{ p.price }}</td>
+  <td><a href="/admin/product/{{ p.slug }}">View</a></td>
+</tr>
+{% endfor %}
+</table>

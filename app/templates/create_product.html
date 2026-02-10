@@ -1,0 +1,218 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Product</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px 30px;
+            width: 420px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .spec-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .spec-row input {
+            flex: 1;
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            border: none;
+            color: white;
+            padding: 0 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            margin-top: 10px;
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .submit-btn {
+            margin-top: 18px;
+            width: 100%;
+            background: #2ecc71;
+            border: none;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #27ae60;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Create Product</h2>
+
+    <form action="/products" method="post" enctype="multipart/form-data">
+
+        <label>Product Name</label>
+        <input name="name" placeholder="TV" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="3" placeholder="Best TV in market" required></textarea>
+
+        <label>Price</label>
+        <input type="number" name="price" placeholder="32000" required>
+
+        <label>Specifications</label>
+        <div id="specs-container">
+            <div class="spec-row">
+                <input name="specs" placeholder="color:black">
+            </div>
+        </div>
+
+        <button type="button" class="add-btn" onclick="addSpec()">+ Add more specs</button>
+
+        <label>Images</label>
+        <input type="file" name="images" multiple required>
+
+        <button class="submit-btn" type="submit">Create Product</button>
+    </form>
+</div>
+
+<script>
+    function addSpec() {
+        const container = document.getElementById("specs-container");
+
+        const row = document.createElement("div");
+        row.className = "spec-row";
+
+        row.innerHTML = `
+            <input name="specs" placeholder="key:value">
+            <button type="button" class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+        `;
+
+        container.appendChild(row);
+    }
+</script>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Product</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+        }
+        .container {
+            width: 400px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        input, textarea {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+        }
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        .spec-row {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Create Product</h2>
+
+    <form method="post" action="/products" enctype="multipart/form-data">
+        <input name="name" placeholder="Product name" required>
+        <textarea name="description" placeholder="Description"></textarea>
+        <input name="price" type="number" placeholder="Price" required>
+
+        <label>Specifications (key:value)</label>
+        <div id="specs">
+            <input name="specs" placeholder="color:black">
+        </div>
+
+        <button type="button" onclick="addSpec()">+ Add more</button>
+
+        <br><br>
+        <input type="file" name="images" multiple>
+
+        <br><br>
+        <button type="submit">Create</button>
+    </form>
+</div>
+
+<script>
+function addSpec() {
+    const div = document.getElementById("specs");
+    const input = document.createElement("input");
+    input.name = "specs";
+    input.placeholder = "size:M";
+    div.appendChild(input);
+}
+</script>
+
+</body>
+</html>
