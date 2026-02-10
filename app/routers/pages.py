@@ -9,6 +9,13 @@ templates = Jinja2Templates(
     directory=os.path.join(BASE_DIR, "templates")
 )
 
+@router.get("/")
+async def home(request: Request):
+    return templates.TemplateResponse(
+        "index.html",
+        {"request": request}
+    )
+
 @router.get("/create-product")
 async def create_product_page(request: Request):
     return templates.TemplateResponse(
